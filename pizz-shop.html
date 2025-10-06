@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦幻披萨屋 - 动漫头像优化版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8ec5fc',
+                        secondary: '#f9a8d4',
+                        accent: '#fbbf24',
+                        dough: '#fde68a',
+                        sauce: '#ef4444',
+                        cheese: '#facc15',
+                        card: '#fffafc',
+                        wall: '#f0f7ff',
+                    },
+                    fontFamily: {
+                        cute: ['"Microsoft YaHei"', '"幼圆"', '"Bubblegum Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'anime': '2px 2px 0px rgba(142, 197, 252, 0.5)',
+                        'glow': '0 0 12px rgba(142, 197, 252, 0.7)',
+                        'dough': 'inset 0 0 15px rgba(217, 119, 6, 0.2), 0 3px 5px rgba(0,0,0,0.1)',
+                    }
+                },
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow-cute {
+                text-shadow: 2px 2px 0px rgba(249, 168, 212, 0.3);
+            }
+            .bg-pattern {
+                background-color: #f0f7ff;
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238ec5fc' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            }
+            .animate-float {
+                animation: float 4s ease-in-out infinite;
+            }
+            .animate-pulse-slow {
+                animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+            .ingredient-enter {
+                animation: ingredientEnter 0.5s cubic-bezier(0.215, 0.610, 0.355, 1.000) forwards;
+            }
+            .anime-border {
+                border: 2px solid #8ec5fc;
+                box-shadow: 3px 3px 0 #8ec5fc;
+            }
+            .pizza-base-anime {
+                position: relative;
+                border-radius: 48% 52% 50% 50% / 50% 49% 51% 50%;
+                background: linear-gradient(145deg, #fde68a, #fcd34d);
+                box-shadow: var(--tw-shadow-dough);
+                overflow: hidden;
+            }
+            .pizza-crust {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border-radius: inherit;
+                pointer-events: none;
+            }
+            .pizza-crust::before {
+                content: '';
+                position: absolute;
+                top: 5%;
+                left: 5%;
+                width: 90%;
+                height: 90%;
+                border-radius: inherit;
+                border: 2px dashed rgba(217, 119, 6, 0.3);
+                opacity: 0.7;
+            }
+            .pizza-spot {
+                position: absolute;
+                width: 6px;
+                height: 6px;
+                background-color: rgba(217, 119, 6, 0.4);
+                border-radius: 50%;
+            }
+            /* 顾客头像容器样式 */
+            .customer-avatar-container {
+                width: 160px;
+                height: 160px;
+                margin: 0 auto;
+                border-radius: 50%;
+                background-color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                border: 2px solid #f9a8d4;
+                box-shadow: 0 4px 8px rgba(142, 197, 252, 0.2);
+            }
+            .customer-avatar {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .avatar-placeholder {
+                font-size: 48px;
+                color: #8ec5fc;
+            }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes ingredientEnter {
+            0% { 
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            70% { 
+                transform: scale(1.1) rotate(5deg);
+                opacity: 0.8;
+            }
+            100% { 
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-pattern min-h-screen font-cute text-gray-800 overflow-x-hidden relative">
+    <!-- 动漫披萨店装饰元素 -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-10 left-1/4 w-16 h-16 bg-primary rounded-full filter blur-xl opacity-70 animate-pulse-slow"></div>
+        <div class="absolute top-14 left-1/4 w-4 h-20 bg-primary/30 rounded-full"></div>
+        
+        <div class="absolute top-10 right-1/4 w-16 h-16 bg-secondary rounded-full filter blur-xl opacity-70 animate-pulse-slow" style="animation-delay: 1s;"></div>
+        <div class="absolute top-14 right-1/4 w-4 h-20 bg-secondary/30 rounded-full"></div>
+        
+        <div class="absolute bottom-20 left-10 text-6xl opacity-10 animate-float">🍕</div>
+        <div class="absolute top-40 right-20 text-5xl opacity-10 animate-float" style="animation-delay: 0.5s;">🥤</div>
+        <div class="absolute bottom-40 right-10 text-6xl opacity-10 animate-float" style="animation-delay: 1s;">🍪</div>
+        <div class="absolute top-1/2 left-10 text-4xl opacity-10 animate-float" style="animation-delay: 1.5s;">🍟</div>
+        
+        <div class="absolute top-0 left-0 w-full h-1 bg-primary/30"></div>
+        <div class="absolute bottom-0 left-0 w-full h-1 bg-primary/30"></div>
+        <div class="absolute top-0 left-0 w-1 h-full bg-primary/30"></div>
+        <div class="absolute top-0 right-0 w-1 h-full bg-primary/30"></div>
+    </div>
+
+    <!-- 游戏容器 -->
+    <div class="container mx-auto px-4 py-8 relative z-10 max-w-6xl">
+        <!-- 招牌 -->
+        <div class="bg-primary rounded-t-3xl p-6 mb-2 text-center anime-border transform -rotate-1">
+            <h1 class="text-[clamp(2.2rem,6vw,4rem)] font-bold text-white text-shadow-cute mb-1">梦幻披萨屋</h1>
+            <p class="text-white/90 italic text-lg">软绵绵の美味披萨</p>
+        </div>
+        
+        <!-- 游戏主体 -->
+        <div class="bg-card rounded-b-3xl p-6 anime-border">
+            <!-- 游戏状态信息 -->
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-6 bg-white/90 rounded-xl p-4 shadow-anime">
+                <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-2">
+                        <i class="fa fa-coins text-accent text-xl"></i>
+                        <span class="font-bold text-lg" id="score">金币: 0</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa fa-clock-o text-primary text-xl"></i>
+                        <span class="font-bold text-lg" id="time">时间: 60s</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa fa-star text-accent text-xl"></i>
+                    <span class="font-bold text-lg" id="level">等级: 1</span>
+                </div>
+            </div>
+            
+            <!-- 游戏主区域 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- 左侧：顾客区域 -->
+                <div class="lg:col-span-1 bg-white/90 rounded-xl p-4 shadow-anime transition-all hover:shadow-lg">
+                    <div class="flex items-center justify-center gap-2 mb-3">
+                        <i class="fa fa-user text-secondary"></i>
+                        <h2 class="text-xl font-bold text-primary">可爱顾客</h2>
+                    </div>
+                    
+                    <!-- 顾客窗口 -->
+                    <div class="border-2 border-primary rounded-lg p-2 bg-pattern mb-3">
+                        <div class="h-[280px] flex flex-col items-center justify-center" id="customer-area">
+                            <div class="customer-avatar-container animate-float mb-4">
+                                <!-- 默认头像 - 正常动漫风格 -->
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='25' fill='%23f8e6d8'/%3E%3Ccircle cx='50' cy='75' r='30' fill='%238ec5fc'/%3E%3Ccircle cx='35' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='33' cy='33' r='2' fill='white'/%3E%3Ccircle cx='65' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='63' cy='33' r='2' fill='white'/%3E%3Cpath d='M38,55 Q50,65 62,55' stroke='%23333' stroke-width='1.5' fill='none'/%3E%3Cpath d='M30,20 Q50,5 70,20' stroke='%238ec5fc' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M25,25 C20,40 20,60 30,70' stroke='%238ec5fc' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M75,25 C80,40 80,60 70,70' stroke='%238ec5fc' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" 
+                                     alt="等待顾客" 
+                                     class="customer-avatar"
+                                     onError="this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='25' fill='%23f8e6d8'/%3E%3Ccircle cx='50' cy='75' r='30' fill='%238ec5fc'/%3E%3Ccircle cx='35' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='33' cy='33' r='2' fill='white'/%3E%3Ccircle cx='65' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='63' cy='33' r='2' fill='white'/%3E%3Cpath d='M38,55 Q50,65 62,55' stroke='%23333' stroke-width='1.5' fill='none'/%3E%3C/svg%3E'">
+                                </img>
+                            </div>
+                            <p class="text-gray-600" id="customer-status">等待小可爱到来...</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 订单显示 -->
+                    <div class="mt-2 p-3 bg-white rounded-lg border border-primary/30 shadow-sm">
+                        <h3 class="font-bold mb-2 text-secondary flex items-center">
+                            <i class="fa fa-list-ul mr-2"></i>当前订单
+                        </h3>
+                        <p class="text-gray-700" id="current-order">暂无订单</p>
+                    </div>
+                </div>
+                
+                <!-- 中间：制作区域 -->
+                <div class="lg:col-span-2 bg-white/90 rounded-xl p-4 shadow-anime transition-all hover:shadow-lg">
+                    <div class="flex items-center justify-center gap-2 mb-3">
+                        <i class="fa fa-cutlery text-secondary"></i>
+                        <h2 class="text-xl font-bold text-primary">制作披萨</h2>
+                    </div>
+                    
+                    <!-- 披萨制作区 -->
+                    <div class="bg-pattern rounded-lg p-4 border border-primary/30 mb-6">
+                        <div class="flex flex-col items-center">
+                            <!-- 动漫风披萨底 -->
+                            <div class="relative w-[260px] h-[260px] mb-4 flex items-center justify-center">
+                                <div class="absolute inset-0 rounded-full bg-primary/20 flex items-center justify-center">
+                                    <div id="pizza-base" class="pizza-base-anime w-[240px] h-[240px] relative">
+                                        <div class="pizza-crust">
+                                            <div class="pizza-spot" style="top: 10%; left: 15%;"></div>
+                                            <div class="pizza-spot" style="top: 15%; left: 80%;"></div>
+                                            <div class="pizza-spot" style="top: 80%; left: 20%;"></div>
+                                            <div class="pizza-spot" style="top: 75%; left: 75%;"></div>
+                                            <div class="pizza-spot" style="top: 45%; left: 90%;"></div>
+                                            <div class="pizza-spot" style="top: 5%; left: 50%;"></div>
+                                            <div class="pizza-spot" style="top: 90%; left: 55%;"></div>
+                                            <div class="pizza-spot" style="top: 30%; left: 5%;"></div>
+                                        </div>
+                                        
+                                        <!-- 配料层 -->
+                                        <div id="sauce-layer" style="position: absolute; top: 16px; left: 16px; width: 208px; height: 208px; border-radius: 48% 52% 50% 50% / 50% 49% 51% 50%; background-color: rgba(239, 68, 68, 0); transition: all 0.5s ease;"></div>
+                                        <div id="cheese-layer" style="position: absolute; top: 24px; left: 24px; width: 192px; height: 192px; border-radius: 48% 52% 50% 50% / 50% 49% 51% 50%; background-color: rgba(250, 204, 21, 0); transition: all 0.5s ease;"></div>
+                                        
+                                        <!-- 配料容器 - 分层放置不同配料避免重叠 -->
+                                        <div id="ingredients-container" style="position: absolute; top: 32px; left: 32px; width: 176px; height: 176px;">
+                                            <!-- 第一层：半径较小 -->
+                                            <div id="layer-1" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></div>
+                                            <!-- 第二层：半径中等 -->
+                                            <div id="layer-2" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></div>
+                                            <!-- 第三层：半径较大 -->
+                                            <div id="layer-3" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 提交按钮 -->
+                            <button id="submit-pizza" class="px-6 py-2 bg-secondary text-white rounded-full shadow-anime transition-all hover:bg-secondary/80 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
+                                提交披萨 <i class="fa fa-paper-plane ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 配料选择区 -->
+                    <div class="bg-white rounded-lg p-4 border border-primary/30">
+                        <h3 class="font-bold mb-3 text-secondary flex items-center">
+                            <i class="fa fa-shopping-basket mr-2"></i>选择配料
+                        </h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                            <button class="ingredient-btn" data-ingredient="sauce">
+                                <div class="bg-sauce/20 p-3 rounded-lg text-center transition-all hover:bg-sauce/40 hover:shadow-glow border border-primary/30">
+                                    <i class="fa fa-tint text-sauce text-xl mb-1"></i>
+                                    <p>番茄酱</p>
+                                </div>
+                            </button>
+                            <button class="ingredient-btn" data-ingredient="cheese">
+                                <div class="bg-cheese/20 p-3 rounded-lg text-center transition-all hover:bg-cheese/40 hover:shadow-glow border border-primary/30">
+                                    <i class="fa fa-square text-cheese text-xl mb-1"></i>
+                                    <p>奶酪</p>
+                                </div>
+                            </button>
+                            <button class="ingredient-btn" data-ingredient="pepperoni">
+                                <div class="bg-red-200 p-3 rounded-lg text-center transition-all hover:bg-red-300 hover:shadow-glow border border-primary/30">
+                                    <span class="text-xl mb-1">🍖</span>
+                                    <p>香肠</p>
+                                </div>
+                            </button>
+                            <button class="ingredient-btn" data-ingredient="mushroom">
+                                <div class="bg-gray-200 p-3 rounded-lg text-center transition-all hover:bg-gray-300 hover:shadow-glow border border-primary/30">
+                                    <span class="text-xl mb-1">🍄</span>
+                                    <p>蘑菇</p>
+                                </div>
+                            </button>
+                            <button class="ingredient-btn" data-ingredient="onion">
+                                <div class="bg-purple-200 p-3 rounded-lg text-center transition-all hover:bg-purple-300 hover:shadow-glow border border-primary/30">
+                                    <span class="text-xl mb-1">🧅</span>
+                                    <p>洋葱</p>
+                                </div>
+                            </button>
+                            <button class="ingredient-btn" data-ingredient="bellpepper">
+                                <div class="bg-green-200 p-3 rounded-lg text-center transition-all hover:bg-green-300 hover:shadow-glow border border-primary/30">
+                                    <span class="text-xl mb-1">🫑</span>
+                                    <p>青椒</p>
+                                </div>
+                            </button>
+                            <button class="ingredient-btn" data-ingredient="pineapple">
+                                <div class="bg-yellow-200 p-3 rounded-lg text-center transition-all hover:bg-yellow-300 hover:shadow-glow border border-primary/30">
+                                    <span class="text-xl mb-1">🍍</span>
+                                    <p>菠萝</p>
+                                </div>
+                            </button>
+                            <button class="ingredient-btn" data-ingredient="ham">
+                                <div class="bg-pink-200 p-3 rounded-lg text-center transition-all hover:bg-pink-300 hover:shadow-glow border border-primary/30">
+                                    <span class="text-xl mb-1">🍗</span>
+                                    <p>火腿</p>
+                                </div>
+                            </button>
+                            <button class="ingredient-btn" data-ingredient="bacon">
+                                <div class="bg-orange-200 p-3 rounded-lg text-center transition-all hover:bg-orange-300 hover:shadow-glow border border-primary/30">
+                                    <span class="text-xl mb-1">🥓</span>
+                                    <p>培根</p>
+                                </div>
+                            </button>
+                            <button class="ingredient-btn" data-ingredient="olive">
+                                <div class="bg-green-200 p-3 rounded-lg text-center transition-all hover:bg-green-300 hover:shadow-glow border border-primary/30">
+                                    <span class="text-xl mb-1">🫒</span>
+                                    <p>橄榄</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 游戏控制和消息区 -->
+            <div class="mt-6 bg-white/90 rounded-xl p-4 shadow-anime">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <button id="start-game" class="px-8 py-3 bg-primary text-white rounded-full shadow-anime transition-all hover:bg-primary/80 hover:scale-105 font-bold">
+                        开始游戏 <i class="fa fa-play ml-1"></i>
+                    </button>
+                    <button id="reset-game" class="px-6 py-2 bg-gray-300 text-gray-700 rounded-full shadow-anime transition-all hover:bg-gray-400 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        重置游戏 <i class="fa fa-refresh ml-1"></i>
+                    </button>
+                    <div id="message-area" class="text-center text-lg font-medium text-secondary"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 游戏结束弹窗 -->
+    <div id="game-over-modal" class="fixed inset-0 bg-black/30 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-xl transform transition-all anime-border">
+            <div class="text-center mb-4">
+                <div class="inline-block p-3 bg-primary rounded-full mb-2">
+                    <i class="fa fa-trophy text-3xl text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-primary">游戏结束啦~</h2>
+            </div>
+            <div class="text-center mb-6 bg-pattern p-4 rounded-lg">
+                <p class="text-lg mb-2">最终得分: <span id="final-score" class="font-bold">0</span></p>
+                <p class="text-lg">达到等级: <span id="final-level" class="font-bold">1</span></p>
+                <p class="text-lg">完成订单: <span id="final-orders" class="font-bold">0</span></p>
+            </div>
+            <div class="flex justify-center">
+                <button id="play-again" class="px-8 py-3 bg-secondary text-white rounded-full shadow-anime transition-all hover:bg-secondary/80 hover:scale-105 font-bold">
+                    再玩一次 <i class="fa fa-repeat ml-1"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 游戏状态
+        const gameState = {
+            isPlaying: false,
+            score: 0,
+            timeLeft: 60,
+            level: 1,
+            currentCustomer: null,
+            currentOrder: [],
+            pizzaIngredients: [],
+            timer: null,
+            ordersCompleted: 0
+        };
+        
+        // 配料数据 - 分层信息避免重叠
+        const ingredients = {
+            sauce: { 
+                name: "番茄酱", 
+                color: "rgba(239, 68, 68, 0.8)", 
+                layer: "sauce-layer",
+                shape: "base"
+            },
+            cheese: { 
+                name: "奶酪", 
+                color: "rgba(250, 204, 21, 0.8)", 
+                layer: "cheese-layer",
+                shape: "base"
+            },
+            pepperoni: { 
+                name: "香肠", 
+                layer: "layer-2",  // 中间层
+                count: 4,
+                emoji: "🍖",
+                radius: 25,       // 中等半径
+                size: "20px"
+            },
+            mushroom: { 
+                name: "蘑菇", 
+                layer: "layer-1",  // 内层
+                count: 3,
+                emoji: "🍄",
+                radius: 15,       // 小半径
+                size: "18px"
+            },
+            onion: { 
+                name: "洋葱", 
+                layer: "layer-3",  // 外层
+                count: 4,
+                emoji: "🧅",
+                radius: 35,       // 大半径
+                size: "22px"
+            },
+            bellpepper: { 
+                name: "青椒", 
+                layer: "layer-2",  // 中间层
+                count: 3,
+                emoji: "🫑",
+                radius: 25,
+                size: "20px"
+            },
+            pineapple: { 
+                name: "菠萝", 
+                layer: "layer-1",  // 内层
+                count: 3,
+                emoji: "🍍",
+                radius: 15,
+                size: "18px"
+            },
+            ham: { 
+                name: "火腿", 
+                layer: "layer-3",  // 外层
+                count: 3,
+                emoji: "🍗",
+                radius: 35,
+                size: "22px"
+            },
+            bacon: { 
+                name: "培根", 
+                layer: "layer-2",  // 中间层
+                count: 3,
+                emoji: "🥓",
+                radius: 25,
+                size: "20px"
+            },
+            olive: { 
+                name: "橄榄", 
+                layer: "layer-1",  // 内层
+                count: 5,
+                emoji: "🫒",
+                radius: 15,
+                size: "16px"
+            }
+        };
+        
+        // 顾客数据 - 更新为更精致的正常动漫风格头像
+        const customers = [
+            { 
+                id: 1, 
+                name: "小桃", 
+                // 动漫风格SVG头像 - 带详细发型和面部特征
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='25' fill='%23f8e6d8'/%3E%3Ccircle cx='50' cy='75' r='30' fill='%23f9a8d4'/%3E%3Ccircle cx='35' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='33' cy='33' r='2' fill='white'/%3E%3Ccircle cx='65' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='63' cy='33' r='2' fill='white'/%3E%3Cpath d='M38,55 Q50,65 62,55' stroke='%23333' stroke-width='1.5' fill='none'/%3E%3Cpath d='M30,20 Q50,5 70,20' stroke='%23f9a8d4' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M25,25 C20,40 20,60 30,70' stroke='%23f9a8d4' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M75,25 C80,40 80,60 70,70' stroke='%23f9a8d4' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+            },
+            { 
+                id: 2, 
+                name: "小海", 
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='25' fill='%23f5e0d3'/%3E%3Ccircle cx='50' cy='75' r='30' fill='%238ec5fc'/%3E%3Ccircle cx='35' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='33' cy='33' r='2' fill='white'/%3E%3Ccircle cx='65' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='63' cy='33' r='2' fill='white'/%3E%3Cpath d='M40,55 Q50,60 60,55' stroke='%23333' stroke-width='1.5' fill='none'/%3E%3Cpath d='M20,30 C30,10 70,10 80,30' stroke='%238ec5fc' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M20,40 C15,60 25,80 40,75' stroke='%238ec5fc' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M80,40 C85,60 75,80 60,75' stroke='%238ec5fc' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+            },
+            { 
+                id: 3, 
+                name: "小柚", 
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='25' fill='%23f9e8dc'/%3E%3Ccircle cx='50' cy='75' r='30' fill='%23facc15'/%3E%3Ccircle cx='35' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='33' cy='33' r='2' fill='white'/%3E%3Ccircle cx='65' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='63' cy='33' r='2' fill='white'/%3E%3Cpath d='M38,57 Q50,62 62,57' stroke='%23333' stroke-width='1.5' fill='none'/%3E%3Cpath d='M25,25 C40,10 60,10 75,25' stroke='%23facc15' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M25,30 C15,50 20,70 35,75' stroke='%23facc15' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M75,30 C85,50 80,70 65,75' stroke='%23facc15' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+            },
+            { 
+                id: 4, 
+                name: "小枫", 
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='25' fill='%23f6e3d4'/%3E%3Ccircle cx='50' cy='75' r='30' fill='%23ef4444'/%3E%3Ccircle cx='35' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='33' cy='33' r='2' fill='white'/%3E%3Ccircle cx='65' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='63' cy='33' r='2' fill='white'/%3E%3Cpath d='M40,56 Q50,63 60,56' stroke='%23333' stroke-width='1.5' fill='none'/%3E%3Cpath d='M20,35 C30,15 70,15 80,35' stroke='%23ef4444' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M22,40 C10,60 15,80 30,78' stroke='%23ef4444' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M78,40 C90,60 85,80 70,78' stroke='%23ef4444' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+            },
+            { 
+                id: 5, 
+                name: "小阳", 
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='25' fill='%23f2ddd0'/%3E%3Ccircle cx='50' cy='75' r='30' fill='%2322c55e'/%3E%3Ccircle cx='35' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='33' cy='33' r='2' fill='white'/%3E%3Ccircle cx='65' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='63' cy='33' r='2' fill='white'/%3E%3Cpath d='M39,55 Q50,61 61,55' stroke='%23333' stroke-width='1.5' fill='none'/%3E%3Cpath d='M30,22 C45,10 55,10 70,22' stroke='%2322c55e' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M25,30 C18,50 20,70 35,76' stroke='%2322c55e' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M75,30 C82,50 80,70 65,76' stroke='%2322c55e' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+            },
+            { 
+                id: 6, 
+                name: "小奈", 
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='25' fill='%23f7e5d7'/%3E%3Ccircle cx='50' cy='75' r='30' fill='%23a855f7'/%3E%3Ccircle cx='35' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='33' cy='33' r='2' fill='white'/%3E%3Ccircle cx='65' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='63' cy='33' r='2' fill='white'/%3E%3Cpath d='M38,56 Q50,62 62,56' stroke='%23333' stroke-width='1.5' fill='none'/%3E%3Cpath d='M22,28 C35,12 65,12 78,28' stroke='%23a855f7' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M24,35 C15,55 20,75 35,77' stroke='%23a855f7' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M76,35 C85,55 80,75 65,77' stroke='%23a855f7' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+            }
+        ];
+        
+        // DOM元素
+        const elements = {
+            scoreDisplay: document.getElementById('score'),
+            timeDisplay: document.getElementById('time'),
+            levelDisplay: document.getElementById('level'),
+            customerArea: document.getElementById('customer-area'),
+            customerStatus: document.getElementById('customer-status'),
+            currentOrderDisplay: document.getElementById('current-order'),
+            startButton: document.getElementById('start-game'),
+            resetButton: document.getElementById('reset-game'),
+            submitButton: document.getElementById('submit-pizza'),
+            messageArea: document.getElementById('message-area'),
+            gameOverModal: document.getElementById('game-over-modal'),
+            finalScoreDisplay: document.getElementById('final-score'),
+            finalLevelDisplay: document.getElementById('final-level'),
+            finalOrdersDisplay: document.getElementById('final-orders'),
+            playAgainButton: document.getElementById('play-again'),
+            ingredientButtons: document.querySelectorAll('.ingredient-btn'),
+            // 配料层容器
+            layer1: document.getElementById('layer-1'),
+            layer2: document.getElementById('layer-2'),
+            layer3: document.getElementById('layer-3')
+        };
+        
+        // 更新游戏状态显示
+        function updateGameDisplay() {
+            elements.scoreDisplay.textContent = `金币: ${gameState.score}`;
+            elements.timeDisplay.textContent = `时间: ${gameState.timeLeft}s`;
+            elements.levelDisplay.textContent = `等级: ${gameState.level}`;
+        }
+        
+        // 生成随机订单
+        function generateOrder() {
+            const minIngredients = 2;
+            const maxIngredients = Math.min(2 + Math.floor(gameState.level / 2), Object.keys(ingredients).length);
+            const numIngredients = Math.floor(Math.random() * (maxIngredients - minIngredients + 1)) + minIngredients;
+            
+            const ingredientKeys = Object.keys(ingredients);
+            const shuffled = [...ingredientKeys].sort(() => 0.5 - Math.random());
+            const order = shuffled.slice(0, numIngredients);
+            
+            return order;
+        }
+        
+        // 显示新顾客
+        function showNewCustomer() {
+            if (!gameState.isPlaying) return;
+            
+            const randomIndex = Math.floor(Math.random() * customers.length);
+            gameState.currentCustomer = customers[randomIndex];
+            gameState.currentOrder = generateOrder();
+            
+            elements.customerArea.innerHTML = `
+                <div class="customer-avatar-container animate-float mb-4">
+                    <img src="${gameState.currentCustomer.image}" 
+                         alt="${gameState.currentCustomer.name}" 
+                         class="customer-avatar"
+                         onError="this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='25' fill='%23f8e6d8'/%3E%3Ccircle cx='50' cy='75' r='30' fill='%238ec5fc'/%3E%3Ccircle cx='35' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='33' cy='33' r='2' fill='white'/%3E%3Ccircle cx='65' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='63' cy='33' r='2' fill='white'/%3E%3Cpath d='M38,55 Q50,65 62,55' stroke='%23333' stroke-width='1.5' fill='none'/%3E%3C/svg%3E'">
+                    </img>
+                </div>
+                <p class="font-medium">${gameState.currentCustomer.name} 来啦！</p>
+            `;
+            
+            const orderText = gameState.currentOrder.map(ing => ingredients[ing].name).join('、');
+            elements.currentOrderDisplay.textContent = `想要 ${orderText} 披萨~`;
+            elements.customerStatus.textContent = "期待地等待中...";
+            elements.submitButton.disabled = false;
+        }
+        
+        // 检查披萨是否符合订单
+        function checkPizza() {
+            const pizzaSorted = [...gameState.pizzaIngredients].sort();
+            const orderSorted = [...gameState.currentOrder].sort();
+            return JSON.stringify(pizzaSorted) === JSON.stringify(orderSorted);
+        }
+        
+        // 提交披萨
+        function submitPizza() {
+            if (!gameState.isPlaying || !gameState.currentCustomer) return;
+            
+            const isCorrect = checkPizza();
+            gameState.ordersCompleted++;
+            
+            if (isCorrect) {
+                const points = 10 * gameState.level;
+                gameState.score += points;
+                elements.messageArea.textContent = `太棒啦！获得 ${points} 金币！`;
+                elements.messageArea.className = "text-center text-lg font-medium text-green-600";
+            } else {
+                const penalty = 5 * gameState.level;
+                gameState.score = Math.max(0, gameState.score - penalty);
+                elements.messageArea.textContent = `哎呀，做错啦！扣除 ${penalty} 金币`;
+                elements.messageArea.className = "text-center text-lg font-medium text-red-600";
+            }
+            
+            updateGameDisplay();
+            resetPizza();
+            elements.customerStatus.textContent = isCorrect ? "开心地走啦~" : "有点失望呢";
+            elements.submitButton.disabled = true;
+            
+            checkLevelUp();
+            
+            setTimeout(() => {
+                elements.messageArea.textContent = "";
+                showNewCustomer();
+            }, 1500);
+        }
+        
+        // 检查是否升级
+        function checkLevelUp() {
+            const newLevel = Math.floor(gameState.score / 50) + 1;
+            if (newLevel > gameState.level) {
+                gameState.level = newLevel;
+                elements.messageArea.textContent += ` 升级到 level ${gameState.level}！`;
+                updateGameDisplay();
+                
+                if (gameState.level % 3 === 0) {
+                    gameState.timeLeft += 10;
+                    elements.messageArea.textContent += " 获得额外10秒！";
+                }
+            }
+        }
+        
+        // 添加配料
+        function addIngredient(ingredient) {
+            if (!gameState.isPlaying || !gameState.currentCustomer) return;
+            
+            if (gameState.pizzaIngredients.includes(ingredient)) {
+                gameState.pizzaIngredients = gameState.pizzaIngredients.filter(ing => ing !== ingredient);
+                removeIngredientFromPizza(ingredient);
+            } else {
+                gameState.pizzaIngredients.push(ingredient);
+                addIngredientToPizza(ingredient);
+            }
+        }
+        
+        // 将配料添加到披萨UI - 分层放置避免重叠
+        function addIngredientToPizza(ingredient) {
+            const ingData = ingredients[ingredient];
+            const layer = document.getElementById(ingData.layer);
+            
+            // 清空该配料在对应层的内容
+            const otherIngredients = Array.from(layer.children)
+                .filter(el => el.dataset.ingredient !== ingredient);
+            
+            layer.innerHTML = '';
+            // 重新添加其他配料
+            otherIngredients.forEach(el => layer.appendChild(el));
+            
+            if (ingData.shape === 'base') {
+                // 酱料和奶酪层
+                layer.style.backgroundColor = ingData.color;
+                layer.style.opacity = '1';
+            } else {
+                // 使用emoji的配料 - 放置在不同层级和半径位置
+                const containerSize = 176;
+                const centerX = containerSize / 2;
+                const centerY = containerSize / 2;
+                
+                // 使用配料特定的半径
+                const radius = ingData.radius;
+                
+                for (let i = 0; i < ingData.count; i++) {
+                    // 计算角度，确保均匀分布
+                    const angle = (i * (360 / ingData.count)) * (Math.PI / 180);
+                    
+                    // 计算位置
+                    const x = centerX + radius * Math.cos(angle) - 10;
+                    const y = centerY + radius * Math.sin(angle) - 10;
+                    
+                    // 创建配料元素
+                    const piece = document.createElement('span');
+                    piece.className = "ingredient-enter select-none";
+                    piece.textContent = ingData.emoji;
+                    piece.style.fontSize = ingData.size;
+                    piece.dataset.ingredient = ingredient;
+                    
+                    // 精确定位
+                    piece.style.position = 'absolute';
+                    piece.style.left = `${x}px`;
+                    piece.style.top = `${y}px`;
+                    
+                    // 随机旋转
+                    const rotation = Math.floor(Math.random() * 360);
+                    piece.style.transform = `rotate(${rotation}deg)`;
+                    
+                    // 依次出现的动画
+                    piece.style.animationDelay = `${i * 0.1}s`;
+                    
+                    layer.appendChild(piece);
+                }
+            }
+        }
+        
+        // 从披萨UI移除配料
+        function removeIngredientFromPizza(ingredient) {
+            const ingData = ingredients[ingredient];
+            const layer = document.getElementById(ingData.layer);
+            
+            if (ingData.shape === 'base') {
+                layer.style.opacity = '0';
+                setTimeout(() => {
+                    layer.style.backgroundColor = `${ingData.color.split(',')[0]}, ${ingData.color.split(',')[1]}, ${ingData.color.split(',')[2]}, 0)`;
+                }, 300);
+            } else {
+                // 只移除当前配料的元素
+                const pieces = layer.querySelectorAll(`[data-ingredient="${ingredient}"]`);
+                pieces.forEach((piece, index) => {
+                    setTimeout(() => {
+                        piece.style.opacity = '0';
+                        piece.style.transform += ' scale(0)';
+                    }, index * 0.1 * 1000);
+                    
+                    // 完全移除元素
+                    setTimeout(() => {
+                        piece.remove();
+                    }, 500);
+                });
+            }
+        }
+        
+        // 重置披萨
+        function resetPizza() {
+            gameState.pizzaIngredients = [];
+            
+            // 重置酱料和奶酪
+            document.getElementById('sauce-layer').style.opacity = '0';
+            document.getElementById('sauce-layer').style.backgroundColor = 'rgba(239, 68, 68, 0)';
+            document.getElementById('cheese-layer').style.opacity = '0';
+            document.getElementById('cheese-layer').style.backgroundColor = 'rgba(250, 204, 21, 0)';
+            
+            // 清空所有配料层
+            elements.layer1.innerHTML = '';
+            elements.layer2.innerHTML = '';
+            elements.layer3.innerHTML = '';
+        }
+        
+        // 开始游戏
+        function startGame() {
+            gameState.isPlaying = true;
+            gameState.score = 0;
+            gameState.timeLeft = 60;
+            gameState.level = 1;
+            gameState.currentCustomer = null;
+            gameState.currentOrder = [];
+            gameState.ordersCompleted = 0;
+            
+            updateGameDisplay();
+            elements.startButton.disabled = true;
+            elements.resetButton.disabled = false;
+            elements.messageArea.textContent = "";
+            resetPizza();
+            showNewCustomer();
+            
+            gameState.timer = setInterval(() => {
+                gameState.timeLeft--;
+                elements.timeDisplay.textContent = `时间: ${gameState.timeLeft}s`;
+                
+                if (gameState.timeLeft <= 10) {
+                    elements.timeDisplay.classList.add('text-red-600', 'animate-pulse');
+                } else {
+                    elements.timeDisplay.classList.remove('text-red-600', 'animate-pulse');
+                }
+                
+                if (gameState.timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+        
+        // 结束游戏
+        function endGame() {
+            gameState.isPlaying = false;
+            clearInterval(gameState.timer);
+            
+            elements.startButton.disabled = false;
+            elements.resetButton.disabled = true;
+            elements.submitButton.disabled = true;
+            elements.customerStatus.textContent = "游戏结束啦~";
+            elements.currentOrderDisplay.textContent = "暂无订单";
+            elements.timeDisplay.classList.remove('text-red-600', 'animate-pulse');
+            
+            elements.finalScoreDisplay.textContent = gameState.score;
+            elements.finalLevelDisplay.textContent = gameState.level;
+            elements.finalOrdersDisplay.textContent = gameState.ordersCompleted;
+            elements.gameOverModal.classList.remove('hidden');
+        }
+        
+        // 事件监听
+        elements.startButton.addEventListener('click', startGame);
+        elements.resetButton.addEventListener('click', () => {
+            clearInterval(gameState.timer);
+            endGame();
+        });
+        elements.submitButton.addEventListener('click', submitPizza);
+        elements.playAgainButton.addEventListener('click', () => {
+            elements.gameOverModal.classList.add('hidden');
+            startGame();
+        });
+        
+        elements.ingredientButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const ingredient = button.getAttribute('data-ingredient');
+                addIngredient(ingredient);
+                
+                button.classList.add('scale-95');
+                setTimeout(() => button.classList.remove('scale-95'), 150);
+            });
+        });
+        
+        // 初始化显示
+        updateGameDisplay();
+    </script>
+</body>
+</html>
